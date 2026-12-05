@@ -1,0 +1,382 @@
+/* =========================================================================
+   SHEESH MAHAL INVITATION - YOUR DETAILS
+   -------------------------------------------------------------------------
+   1. Start the page with start.bat (it opens http://127.0.0.1:8787).
+   2. Edit the values below, then SAVE this file and REFRESH the browser.
+
+   Text is written in pairs:  "en" = English,  "hi" = Hindi.
+   Change both if you want the language toggle to show your words.
+
+   QUICK GUIDE
+   - Couple:        data.her  and  data.him   (name, full, vibe, loves)
+   - Wedding date:  data.wedding  e.g. "2027-02-27T19:00:00+05:30"
+   - City/venue:    data.city, data.venue.name, data.venue.address, data.venue.map
+   - Events:        data.events  (mehendi, haldi, sangeet, wedding, reception...)
+   - Story:         data.story, data.timeline
+   - Photos:        data.photos  (src is /photos/photo-1.webp ...; replace the
+                    image files inside the photos/ folder with your own, same names)
+   - Song link:     data.song.url / title / artist
+   - Background music: set data.music to "music/our-song.mp3" and put the mp3 in
+                    assets/invite/music/  (or leave null for the theme's own track)
+   - RSVP:          data.rsvp (true/false), data.rsvpBy (last date)
+   - Logo:          data.logoSrc / data.logoDark. Set to null to hide, or point to
+                    your own image (e.g. "photos/logo.png").
+   - Parents/family words: data.parents, data.family
+
+   Colours and fonts live in assets/invite/themes/sheesh-mahal/theme.json.
+   ========================================================================= */
+window.SAATH = {
+  "root": "assets/invite/",
+  "data": {
+    "theme": "sheesh-mahal",
+    "lang": "en",
+    "community": "north-hindu",
+    "her": {
+      "en": "Priyanka",
+      "hi": "प्रियंका",
+      "full": {
+        "en": "Priyanka Rajput",
+        "hi": "प्रियंका राजपूत"
+      },
+      "vibe": {
+        "en": "Pretty mischief",
+        "hi": "नटखट"
+      },
+      "loves": [
+        "cutting-chai",
+        "books",
+        "momos",
+        "plane",
+        "paint-palette",
+        "sunflower",
+        "shopping-bags",
+        "cat"
+      ]
+    },
+    "him": {
+      "en": "Manish",
+      "hi": "मनीष",
+      "full": {
+        "en": "Manish Rajput",
+        "hi": "मनीष राजपूत"
+      },
+      "vibe": {
+        "en": "Calm and clever",
+        "hi": "शांत और समझदार"
+      },
+      "loves": [
+        "cricket-bat-ball",
+        "headphones",
+        "laptop-code",
+        "biryani-handi",
+        "football",
+        "camera",
+        "coffee-mug",
+        "mountains"
+      ]
+    },
+    "parents": {
+      "her": {
+        "en": "Smt. Name rajput & Shri Name Rajput",
+        "hi": "श्रीमती rajput एवं श्री "
+      },
+      "him": {
+        "en": "Smt. Roop Rani & Shri Radha Krishan",
+        "hi": "श्रीमती रूप रानी एवं श्री राधा कृष्ण"
+      }
+    },
+    "wedding": "2027-02-27T19:00:00+05:30",
+    "city": {
+      "en": "Kanpur",
+      "hi": "कानपुर"
+    },
+    "journey": {
+      "from": {
+        "en": "Pipri Patarhar, Jhinjhak, Kanpur",
+        "hi": "पिपरी पतरहार, झींझक, कानपुर"
+      }
+    },
+    "venue": {
+      "name": {
+        "en": "Nya Nagla, Samhon, Bharthana",
+        "hi": "नया नागला, साम्हों, भरथाना"
+      },
+      "address": {
+        "en": "Pipri Patarhar, Jhinjhak, Kanpur",
+        "hi": "पिपरी पतरहार, झींझक, कानपुर"
+      },
+      "map": "https://maps.app.goo.gl/eAbGofWjMi5Q3pwd9"
+    },
+    "travel": [
+      {
+        "en": "Jhinjhak Railway Station is approximately 40 minutes away. Our team will be there on the 26th to warmly welcome you, no matter which train you arrive on.",
+        "hi": "झींझक रेलवे स्टेशन यहाँ से लगभग 40 मिनट की दूरी पर है। 26 तारीख़ को आप चाहे किसी भी ट्रेन से आएँ, आपके स्वागत के लिए हमारी गाड़ी स्टेशन पर मौजूद रहेगी।"
+      },
+      // {
+      //   "en": "Jhinjhak railway station is 7 Kilometer away.",
+      //   "hi": "झींझक रेलवे स्टेशन 7 किलोमीटर दूर है।"
+      // }
+    ],
+    "stay": [
+      {
+        "name": {
+          "en": "Pipri Patarhar, Jhinjhak, Kanpur",
+          "hi": "पिपरी पतरहार, झींझक, कानपुर"
+        },
+        "note": {
+          "en": "The wedding procession will begin from this location on the 27th at 5:00 PM. We would love to have you join us for this joyous celebration!",
+          "hi": "बारात 27 तारीख़ को शाम 5:00 बजे इसी स्थान से रवाना होगी। इस खुशी के अवसर पर आपकी उपस्थिति हमारे लिए बेहद खास होगी।"
+        }
+      }
+    ],
+    "events": [
+      {
+        "id": "mehendi",
+        "name": {
+          "en": "Mehendi Ceremony",
+          "hi": "मेहंदी समारोह"
+        },
+        "start": "2027-02-24T17:00:00+05:30",
+        "end": "2027-02-24T21:00:00+05:30",
+        "place": {
+          "en": "The garden terrace",
+          "hi": "बाग़ की छत"
+        },
+        "dress": {
+          "en": "Shades of green, blush pink and floral outfits",
+          "hi": "हरे, हल्के गुलाबी और फूलों वाले परिधान"
+        },
+        "palette": [
+        "#4F7A3A",
+        "#E9A3A8",
+        "#F4E3C3",
+        "#E2BC72"
+        ]
+      },
+      {
+        "id": "sangeet",
+        "name": {
+          "en": "Tilak & Sangeet Night",
+          "hi": "तिलक एवं संगीत संध्या"
+        },
+        "start": "2027-02-25T19:30:00+05:30",
+        "end": "2027-02-25T23:30:00+05:30",
+        "place": {
+          "en": "The darbar hall",
+          "hi": "दरबार हॉल"
+        },
+        "dress": {
+          "en": "Royal jewel tones, elegant ethnic wear and sparkle",
+          "hi": "शाही गहरे रंग, पारंपरिक परिधान और चमकदार अंदाज़"
+        },
+        "palette": [
+        "#39265F",
+        "#861D40",
+        "#C9A24A",
+        "#E2BC72"
+        ]
+      },
+      {
+        "id": "haldi",
+        "name": {
+          "en": "Haldi Ceremony",
+          "hi": "हल्दी समारोह"
+        },
+        "start": "2027-02-26T19:30:00+05:30",
+        "end": "2027-02-26T23:30:00+05:30",
+        "place": {
+          "en": "The darbar hall",
+          "hi": "दरबार हॉल"
+        },
+        "dress": {
+          "en": "Yellow, mustard and sunshine-inspired traditional outfits",
+          "hi": "पीले, सरसों और सुनहरे रंग के पारंपरिक परिधान"
+        },
+        "palette": [
+        "#F4C430",
+        "#E89B24",
+        "#FFF0C2",
+        "#E2BC72"
+        ]
+      },
+      {
+      "id": "baraat",
+      "name": {
+        "en": "The Grand Baraat",
+        "hi": "शाही बारात"
+      },
+      "start": "2027-02-27T17:00:00+05:30",
+      "end": null,
+      "place": {
+        "en": "Pipri Patarhar, Jhinjhak, Kanpur",
+        "hi": "पिपरी पतरहार, झींझक, कानपुर"
+      },
+      "dress": {
+        "en": "Traditional Indian festive attire in royal colours",
+        "hi": "शाही रंगों में पारंपरिक भारतीय उत्सवी परिधान"
+      },
+      "palette": [
+        "#801D35",
+        "#E2BC72",
+        "#F6ECD6"
+      ]
+    },
+      
+      {
+      "id": "wedding",
+      "name": {
+        "en": "Wedding Ceremony",
+        "hi": "शुभ विवाह"
+      },
+      "start": "2027-02-27T19:00:00+05:30",
+      "end": "2027-02-27T23:59:00+05:30",
+      "place": {
+        "en": "By the lake, with dinner following the pheras",
+        "hi": "झील के किनारे, सात फेरों के बाद रात्रिभोज"
+      },
+      "dress": {
+        "en": "Traditional Indian attire in any colour you love",
+        "hi": "अपनी पसंद के किसी भी रंग में पारंपरिक भारतीय परिधान"
+      },
+      "palette": [
+        "#801D35",
+        "#E2BC72",
+        "#F6ECD6"
+      ]
+    }
+    ],
+    "story": {
+      "en": "Every beautiful journey begins with a special moment. On 25th October 2026, our families came together, making our bond even more special. Now, on 18th December 2026, we're ready to celebrate our engagement and take the next step towards forever. Two hearts, two families, and one beautiful journey ahead!",
+      "hi": "हर खूबसूरत सफ़र की शुरुआत एक खास पल से होती है। 25 अक्टूबर 2026 को हमारे परिवार एक-दूसरे से मिले और हमारे रिश्ते को एक नई खूबसूरत पहचान मिली। अब 18 दिसंबर 2026 को सगाई के साथ हम हमेशा के साथ की ओर एक नया कदम बढ़ाने जा रहे हैं। दो दिल, दो परिवार और एक खूबसूरत सफ़र!"
+    },
+    "timeline": [
+      {
+        "when": {
+          "en": "25 October 2026",
+          "hi": "25 अक्टूबर 2026"
+        },
+        "what": {
+          "en": "Two families came together, making our bond even more special",
+          "hi": "दो परिवारों का मिलन, हमारे रिश्ते की एक खूबसूरत शुरुआत"
+        }
+      },
+      {
+        "when": {
+          "en": "18 December 2026",
+          "hi": "18 दिसंबर 2026"
+        },
+        "what": {
+          "en": "A ring, a promise, and a lifetime of togetherness begins",
+          "hi": "एक अंगूठी, एक वादा और जीवनभर साथ निभाने की शुरुआत"
+        }
+      }
+    ],
+    "photos": [
+      {
+        "src": "/photos/photo-1.webp",
+        "caption": {
+          "en": "Our first portrait together",
+          "hi": "हमारी पहली साथ वाली तस्वीर"
+        }
+      },
+      {
+        "src": "/photos/photo-2.webp",
+        "caption": {
+          "en": "In the garden at home",
+          "hi": "घर के बाग़ में"
+        }
+      },
+      {
+        "src": "/photos/photo-3.webp",
+        "caption": {
+          "en": "The look he gives her",
+          "hi": "वो नज़र"
+        }
+      },
+      {
+        "src": "/photos/photo-4.webp",
+        "caption": {
+          "en": "Under the bougainvillea",
+          "hi": "बोगनवेलिया के नीचे"
+        }
+      },
+      {
+        "src": "/photos/photo-5.webp",
+        "caption": {
+          "en": "For Dadi's album",
+          "hi": "दादी के एल्बम के लिए"
+        }
+      },
+      {
+        "src": "/photos/photo-6.webp",
+        "caption": {
+          "en": "By the fountain",
+          "hi": "फ़व्वारे के पास"
+        }
+      }
+    ],
+    "family": {
+      // "blessings": [
+      //   {
+      //     "en": "Late Smt. Kamla Devi & Shri Ram Prasad Sharma",
+      //     "hi": "स्व. श्रीमती कमला देवी एवं श्री राम प्रसाद शर्मा"
+      //   },
+      //   {
+      //     "en": "Smt. Shanti & Shri Om Prakash Mehra",
+      //     "hi": "श्रीमती शांति एवं श्री ओम प्रकाश मेहरा"
+      //   }
+      // ],
+      // "darshanabhilashi": [
+      //   {
+      //     "en": "The Sharma family, Indore",
+      //     "hi": "शर्मा परिवार, इंदौर"
+      //   },
+      //   {
+      //     "en": "The Mehra family, Lucknow",
+      //     "hi": "मेहरा परिवार, लखनऊ"
+      //   }
+      // ],
+      // "swagatotsuk": [
+      //   {
+      //     "en": "Rahul, Neha, Karan and Pooja",
+      //     "hi": "राहुल, नेहा, करन एवं पूजा"
+      //   }
+      // ],
+      "kids": [
+        {
+          "en": "Manav and Gauransh",
+          "hi": "मानव एवं गौरांश"
+        }
+      ]
+    },
+    "families": [],
+    "rsvp": true,
+    "rsvpBy": "2027-02-20",
+    "rsvpPhone": "+919599640737",
+    "contacts": [],
+    "upi": "",
+    "song": {
+      "url": "https://open.spotify.com/track/08kTa3SL9sV6Iy8KLKtGql",
+      "title": {
+        "en": "Kasoor",
+        "hi": "कसूर"
+      },
+      "artist": ""
+    },
+    "voice": null,
+    "signoff": {
+      "en": "With love, Rajput families",
+      "hi": "सप्रेम, राजपूत परिवार"
+    },
+    "logo": {
+      "family": "seal"
+    },
+    "logoSrc": "assets/invite/couple/logo.png",
+    "logoDark": "assets/invite/couple/logo-dark.png"
+  },
+  "draft": false,
+  "family": null,
+  "slug": null,
+  "api": null,
+  "familyKey": null
+};
