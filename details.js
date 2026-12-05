@@ -273,42 +273,42 @@ window.SAATH = {
     ],
     "photos": [
       {
-        "src": "/photos/photo-1.webp",
+        "src": "photos/1.jpeg",
         "caption": {
           "en": "Our first portrait together",
           "hi": "हमारी पहली साथ वाली तस्वीर"
         }
       },
       {
-        "src": "/photos/photo-2.webp",
+        "src": "photos/2.jpeg",
         "caption": {
           "en": "In the garden at home",
           "hi": "घर के बाग़ में"
         }
       },
       {
-        "src": "/photos/photo-3.webp",
+        "src": "photos/3.jpeg",
         "caption": {
           "en": "The look he gives her",
           "hi": "वो नज़र"
         }
       },
       {
-        "src": "/photos/photo-4.webp",
+        "src": "photos/4.jpeg",
         "caption": {
           "en": "Under the bougainvillea",
           "hi": "बोगनवेलिया के नीचे"
         }
       },
       {
-        "src": "/photos/photo-5.webp",
+        "src": "photos/5.jpeg",
         "caption": {
           "en": "For Dadi's album",
           "hi": "दादी के एल्बम के लिए"
         }
       },
       {
-        "src": "/photos/photo-6.webp",
+        "src": "photos/6.jpeg",
         "caption": {
           "en": "By the fountain",
           "hi": "फ़व्वारे के पास"
