@@ -1938,7 +1938,7 @@
         ${has(data.signoff) ? `<p class="so-text" ${LA()}>${String(pick(data.signoff)).split("\n").map((l) => l.trim()).filter(Boolean).map((l) => `<span>${esc(nb(l))}</span>`).join("")}</p>` : ""}
         ${logoMark("so-logo")}
         ${closeNames() ? `<p class="so-names" ${LA()}>${names}</p>` : ""}
-        ${hidden("madeWith") ? "" : `<span ${LA()}>${esc(u.made)}</span><img src="${ROOT}mark.svg" alt="" width="16" height="16">`}
+        ${hidden("madeWith") ? "" : `<span ${LA()}>${esc(u.made)}</span>`}
         ${nextWedding(u)}
       </footer>`;
     document.documentElement.style.setProperty("--arch", `url("${archMask()}")`);
