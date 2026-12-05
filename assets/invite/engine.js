@@ -135,7 +135,7 @@
       shagunT: "शगुन", shagunLede: "अगर आप दूर से आशीर्वाद भेजना चाहें।", pay: "UPI से भेजें",
       upiK: "UPI आईडी", upiTap: "कॉपी करने के लिए छुएँ", upiCopied: "कॉपी हो गया", upiCopy: "UPI आईडी कॉपी करें",
       thanksT: "धन्यवाद", thanksLede: "आने के लिए, हर आशीर्वाद के लिए, और इस दिन को हमारा बनाने के लिए।",
-      made: "निमंत्रण बना", langSwitch: "EN",
+      made: "ॐ श्री गणेशाय नमः", langSwitch: "EN",
       nextWed: "आपके परिवार में अगली शादी किसकी है?", nextMake: "उनका निमंत्रण बनाइए",
       nextAsk: "आप अगला निमंत्रण किसका बनाएँगे?",
       waIntro: (f, c) => `नमस्ते! ${c} के विवाह के लिए${f ? ` ${hiFam(f)} का` : ""} उत्तर:`,
@@ -1938,7 +1938,7 @@
         ${has(data.signoff) ? `<p class="so-text" ${LA()}>${String(pick(data.signoff)).split("\n").map((l) => l.trim()).filter(Boolean).map((l) => `<span>${esc(nb(l))}</span>`).join("")}</p>` : ""}
         ${logoMark("so-logo")}
         ${closeNames() ? `<p class="so-names" ${LA()}>${names}</p>` : ""}
-        ${hidden("madeWith") ? "" : `<a class="made" href="/" target="_blank" rel="noopener"><span ${LA()}>${esc(u.made)}</span><img src="${ROOT}mark.svg" alt="" width="16" height="16"></a>`}
+        ${hidden("madeWith") ? "" : `<span ${LA()}>${esc(u.made)}</span><img src="${ROOT}mark.svg" alt="" width="16" height="16">`}
         ${nextWedding(u)}
       </footer>`;
     document.documentElement.style.setProperty("--arch", `url("${archMask()}")`);
