@@ -1814,32 +1814,62 @@
 
   // The couple's song as a now-playing card: the record's cover (or a photo of the two of them),
   // the song and the singer, and a play button that loads Spotify's or YouTube's own player.
+  let songAt = 0;
+  const songList = () => {
+    const listed = Array.isArray(data.songs) ? data.songs.filter((x) => x && typeof x.url === "string" && x.url.trim()) : [];
+    return listed.length ? listed : (data.song?.url ? [data.song] : []);
+  };
+  function paintSong() {
+    const s = songList()[songAt] || {};
+    const title = $("#songTitle"), artist = $("#songArtist"), img = $("#songImage"), disc = $("#songCover .sc-disc"), from = $("#songFrom");
+    if (title) title.textContent = pick(s.title) || t().songT;
+    if (artist) { artist.textContent = s.artist || ""; artist.hidden = !s.artist; }
+    if (img && disc) {
+      const cover = s.cover || (data.photos?.[0] && media(data.photos[0].src)) || "";
+      disc.hidden = !!cover;
+      img.hidden = !cover;
+      if (cover) img.src = cover; else img.removeAttribute("src");
+    }
+    if (from) {
+      const site = /spotify\.com/.test(s.url || "") ? "Spotify" : /youtu/.test(s.url || "") ? "YouTube" : "";
+      from.textContent = site ? t().songFrom(site) : "";
+      from.hidden = !site;
+    }
+  }
+  function stepSong(step) {
+    const n = songList().length;
+    if (!n) return;
+    songAt = (songAt + step + n) % n;
+    paintSong();
+    if ($("#songEmbed").firstChild) loadSong();
+  }
   function secSong() {
     const u = t();
-    const listed = Array.isArray(data.songs) ? data.songs.filter((x) => x && typeof x.url === "string" && x.url.trim()) : [];
-    const songs = listed.length ? listed : [data.song];
-    return sec("song", u.songT, songs.map((s, i) => {
-      const from = /spotify\.com/.test(s.url) ? "Spotify" : /youtu/.test(s.url) ? "YouTube" : "";
-      const cover = s.cover || (data.photos?.[0] && media(data.photos[0].src)) || "";
-      const title = pick(s.title) || u.songT;
-      return `
-      <div class="song-card reveal" id="songBox${i}" data-song="${i}">
-        <div class="sc-cover" id="songCover${i}"${s.cover ? "" : ` data-clarity-mask="true"`}>${cover ? `<img src="${esc(cover)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : `<span class="sc-disc" aria-hidden="true"></span>`}</div>
+    songAt = 0;
+    const s = songList()[0] || data.song || {};
+    const site = /spotify\.com/.test(s.url) ? "Spotify" : /youtu/.test(s.url) ? "YouTube" : "";
+    const cover = s.cover || (data.photos?.[0] && media(data.photos[0].src)) || "";
+    const title = pick(s.title) || u.songT;
+    const more = songList().length > 1 ? "" : " hidden";
+    return sec("song", u.songT, `
+      <div class="song-card reveal">
+        <div class="sc-cover" id="songCover">
+          <span class="sc-disc" aria-hidden="true"${cover ? " hidden" : ""}></span>
+          <img id="songImage" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"${cover ? ` src="${esc(cover)}"` : " hidden"}>
+        </div>
         <div class="sc-row">
-          <div class="sc-meta"><p class="sc-title" ${LA()}>${esc(title)}</p>${s.artist ? `<p class="sc-artist">${esc(s.artist)}</p>` : ""}</div>
+          <div class="sc-meta"><p class="sc-title" ${LA()} id="songTitle">${esc(title)}</p><p class="sc-artist" id="songArtist"${s.artist ? "" : " hidden"}>${esc(s.artist || "")}</p></div>
           <svg class="sc-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3 4.6 13a4.7 4.7 0 0 1 6.6-6.7l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.7Z" fill="currentColor"/></svg>
         </div>
-        <div class="sc-player" id="songPlayer${i}">
-          <div class="sc-bar" aria-hidden="true"><i></i></div>
-          <div class="sc-controls">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6v12M18 6.5v11L9.5 12Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-            <button class="sc-play" type="button" data-song-load="${i}" aria-label="${esc(u.songPlay)}">${PLAY}</button>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 6v12M6 6.5v11l8.5-5.5Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-          </div>
+        <div class="sc-bar" aria-hidden="true"><i></i></div>
+        <div class="sc-controls">
+          <button class="sc-skip" type="button" id="songPrev" aria-label="Previous song"${more}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6v12L9 12zM6 6v12" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+          <button class="sc-play" type="button" id="songLoad" aria-label="${esc(u.songPlay)}">${PLAY}</button>
+          <button class="sc-skip" type="button" id="songNext" aria-label="Next song"${more}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v12l9-6zM18 6v12" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
         </div>
+        <div class="sc-embed" id="songEmbed"></div>
       </div>
-      ${from ? `<p class="sc-from reveal" ${LA()}>${esc(u.songFrom(from))}</p>` : ""}`;
-    }).join(""));
+      <p class="sc-from reveal" id="songFrom" ${LA()}${site ? "" : " hidden"}>${site ? esc(u.songFrom(site)) : ""}</p>`);
   }
 
   function secVoice() {
@@ -1977,13 +2007,10 @@
     const rows = $("#rsvpForm .rows");
     if (rows) new IntersectionObserver(([e]) => $("#controls").classList.toggle("away", e.isIntersecting), { rootMargin: "0px 0px -90px 0px" }).observe(rows);
     $(".map-load")?.addEventListener("click", loadMap);
-    $$("[data-song-load]").forEach((b) => b.addEventListener("click", () => loadSong(+b.dataset.songLoad)));
-    $$(".sc-cover img").forEach((img) => img.addEventListener("error", () => {
-      const disc = document.createElement("span");
-      disc.className = "sc-disc";
-      disc.setAttribute("aria-hidden", "true");
-      img.replaceWith(disc);
-    }));
+    $("#songImage")?.addEventListener("error", () => { $("#songImage").hidden = true; $("#songCover .sc-disc").hidden = false; });
+    $("#songLoad")?.addEventListener("click", loadSong);
+    $("#songPrev")?.addEventListener("click", () => stepSong(-1));
+    $("#songNext")?.addEventListener("click", () => stepSong(1));
     $("#upiCopy")?.addEventListener("click", (ev) => copyUpi(ev.currentTarget, t()));
     LAY?.decorate?.($("#paper"), api());
     watchReveals();
@@ -2048,9 +2075,9 @@
     $("#mapBox").classList.add("loaded");
     $("#mapBox").innerHTML = `<iframe title="${esc(t().mapTitle(pick(data.venue.name)))}" src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3567.6761431877326!2d79.71676007488401!3d26.594765773682862!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjbCsDM1JzQxLjEiTiA3OcKwNDMnMDkuNiJF!5e0!3m2!1sen!2sin!4v1796502531098!5m2!1sen!2sin" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
   }
-  function loadSong(i = 0) {
-    const listed = Array.isArray(data.songs) ? data.songs.filter((x) => x && typeof x.url === "string" && x.url.trim()) : [];
-    const url = (listed[i] || data.song).url;
+  function loadSong() {
+    const s = songList()[songAt] || data.song;
+    const url = s.url;
     let src = null;
     const yt = url.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/);
     const sp = url.match(/open\.spotify\.com\/(track|album|playlist)\/(\w+)/);
@@ -2059,11 +2086,8 @@
     if (!src) return window.open(url, "_blank", "noopener");
     const a = $("#music");
     if (!a.paused) { fade(a, 0, 400); setSound(false); }
-    // Spotify's compact player takes the place of the controls; a video takes the cover's.
     const frame = `<iframe class="song-frame${sp ? " spotify" : ""}" src="${src}" allow="autoplay; encrypted-media; clipboard-write" allowfullscreen title="${esc(t().songT)}"></iframe>`;
-    const player = $(`#songPlayer${i}`), cover = $(`#songCover${i}`);
-    if (sp) player.innerHTML = frame;
-    else { cover.classList.add("video"); cover.innerHTML = frame; player.remove(); }
+    $("#songEmbed").innerHTML = frame;
   }
 
   // ───────── Arches ─────────
