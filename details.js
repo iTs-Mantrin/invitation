@@ -358,40 +358,40 @@ window.SAATH = {
       }
     },
     "song": {
-      "url": "https://open.spotify.com/track/08kTa3SL9sV6Iy8KLKtGql",
+      "url": "https://music.youtube.com/watch?v=4kMB-t4FQF0",
       "title": {
-        "en": "Kasoor",
-        "hi": "कसूर"
+        "en": "Chanda Mama Se Pyara Mera Mama",
+        "hi": "चाँद मामा से प्यारा मेरा मामा"
       },
-      "artist": ""
+      "artist": "Mohd Zeeshan"
     },
     "songs": [
       {
-        "url": "https://open.spotify.com/track/08kTa3SL9sV6Iy8KLKtGql",
+        "url": "https://music.youtube.com/watch?v=4kMB-t4FQF0",
         "title": {
-          "en": "Kasoor",
-          "hi": "कसूर"
+          "en": "Chanda Mama Se Pyara Mera Mama",
+          "hi": "चाँद मामा से प्यारा मेरा मामा"
         },
-        "artist": "",
+        "artist": "Mohd Zeeshan",
         "cover": "assets/invite/couple/bal-manuhaar-song.jpg"
       },
       {
-        "url": "",
+        "url": "https://music.youtube.com/watch?v=H3B4WoS_HN4",
         "title": {
-          "en": "",
-          "hi": ""
+          "en": "Mere Mama Jordar",
+          "hi": "मेरे मामा ज़ोरदार"
         },
-        "artist": "",
-        "cover": ""
+        "artist": "Mehar",
+        "cover": "https://i.ytimg.com/vi/H3B4WoS_HN4/hqdefault.jpg"
       },
       {
-        "url": "",
+        "url": "https://music.youtube.com/watch?v=gTNY5s2XtBE",
         "title": {
-          "en": "",
-          "hi": ""
+          "en": "Makeup Wala Mukhda",
+          "hi": "मेकअप वाला मुखड़ा"
         },
-        "artist": "",
-        "cover": ""
+        "artist": "Dev Pagli",
+        "cover": "https://i.ytimg.com/vi/gTNY5s2XtBE/hqdefault.jpg"
       },
       {
         "url": "",
