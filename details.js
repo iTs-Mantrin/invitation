@@ -369,29 +369,29 @@ window.SAATH = {
       {
         "url": "https://music.youtube.com/watch?v=4kMB-t4FQF0",
         "title": {
-          "en": "Chanda Mama Se Pyara Mera Mama",
-          "hi": "चाँद मामा से प्यारा मेरा मामा"
+          "en": "Chanda Mama Se Bhi Pyare Hai Ye Hamare Mama",
+          "hi": "चंदा मामा से भी प्यारे हैं ये हमारे मामा"
         },
         "artist": "Mohd Zeeshan",
         "cover": "assets/invite/couple/bal-manuhaar-song.jpg"
       },
       {
-        "url": "https://music.youtube.com/watch?v=H3B4WoS_HN4",
+        "url": "https://youtu.be/zhgKkpr3K_s?si=FFSX3X351gIq7M2d",
         "title": {
           "en": "Mere Mama Jordar",
           "hi": "मेरे मामा ज़ोरदार"
         },
         "artist": "Mehar",
-        "cover": "https://i.ytimg.com/vi/H3B4WoS_HN4/hqdefault.jpg"
+        "cover": "https://i.ytimg.com/vi/zhgKkpr3K_s/hqdefault.jpg"
       },
       {
-        "url": "https://music.youtube.com/watch?v=gTNY5s2XtBE",
+        "url": "https://youtu.be/mz5iHpPKmqQ?si=SnlvngnKkT-yP786",
         "title": {
           "en": "Makeup Wala Mukhda",
           "hi": "मेकअप वाला मुखड़ा"
         },
         "artist": "Dev Pagli",
-        "cover": "https://i.ytimg.com/vi/gTNY5s2XtBE/hqdefault.jpg"
+        "cover": "https://i.ytimg.com/vi/mz5iHpPKmqQ/hqdefault.jpg"
       },
       {
         "url": "",
