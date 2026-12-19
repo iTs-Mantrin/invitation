@@ -316,32 +316,28 @@ window.SAATH = {
       }
     ],
     "family": {
-      // "blessings": [
-      //   {
-      //     "en": "Late Smt. Kamla Devi & Shri Ram Prasad Sharma",
-      //     "hi": "स्व. श्रीमती कमला देवी एवं श्री राम प्रसाद शर्मा"
-      //   },
-      //   {
-      //     "en": "Smt. Shanti & Shri Om Prakash Mehra",
-      //     "hi": "श्रीमती शांति एवं श्री ओम प्रकाश मेहरा"
-      //   }
-      // ],
-      // "darshanabhilashi": [
-      //   {
-      //     "en": "The Sharma family, Indore",
-      //     "hi": "शर्मा परिवार, इंदौर"
-      //   },
-      //   {
-      //     "en": "The Mehra family, Lucknow",
-      //     "hi": "मेहरा परिवार, लखनऊ"
-      //   }
-      // ],
-      // "swagatotsuk": [
-      //   {
-      //     "en": "Rahul, Neha, Karan and Pooja",
-      //     "hi": "राहुल, नेहा, करन एवं पूजा"
-      //   }
-      // ],
+      "blessings": [
+        {
+          "en": "shri Nathuram, Maheshchandra, Maharam, Arvind, Dayakishan, Manoj, Malkhan, Sourav, Gaurav, and Deepak",
+          "hi": "श्री नाथूराम, महेशचंद्र, महाराम, अरविंद, दयाकिशन, मनोज, मालखन, सौरव, गौरव एवं दीपक"
+        }
+      ],
+      "darshanabhilashi": [
+        {
+          "en": "Anuj, Amit, Ajit, Litil, Arun, Sanjeev, Shivam",
+          "hi": "अनुज, अमित, अजीत, लिटिल, अरुण, संजीव,  शिवम"
+        },
+        {
+          "en": "...and the entire Rajput family",
+          "hi": "एवं समस्त राजपुत परिवार"
+        }
+      ],
+      "swagatotsuk": [
+        {
+          "en": "Kaushal Rajput, and Anmol Rajput",
+          "hi": "कौशल राजपुत, एवं अनमोल राजपुत"
+        }
+      ],
       "kids": [
         {
           "en": "Manav, Gauransh, Ayansh & Vaishnavi",
@@ -357,8 +353,8 @@ window.SAATH = {
     "upi": "",
     "words": {
       "songT": {
-        "en": "Bal Monuhaar Song",
-        "hi": "Bal Monuhaar Song"
+        "en": "Bal Manuhar Song",
+        "hi": "बाल मनुहार गीत"
       }
     },
     "song": {
