@@ -319,7 +319,7 @@ window.SAATH = {
       "blessings": [
         {
           "en": "shri Nathuram, Maheshchandra, Maharam, Arvind, Dayakishan, Manoj, Malkhan, Sourav, Gaurav, and Deepak",
-          "hi": "श्री नाथूराम, महेशचंद्र, महाराम, अरविंद, दयाकिशन, मनोज, मालखन, सौरव, गौरव एवं दीपक"
+          "hi": "श्री नाथूराम, महेशचंद्र, महाराम, अरविंद, दयाकिशन, मनोज, मलखान, सौरव, गौरव एवं दीपक"
         }
       ],
       "darshanabhilashi": [
