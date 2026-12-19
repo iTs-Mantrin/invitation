@@ -77,8 +77,8 @@ window.SAATH = {
     },
     "parents": {
       "her": {
-        "en": "Smt. Name rajput & Shri Name Rajput",
-        "hi": "श्रीमती rajput एवं श्री "
+        "en": "Smt. Usha Devi & Shri Avadhesh Kumar",
+        "hi": "श्रीमती उषा देवी एवं श्री अवधेश कुमार"
       },
       "him": {
         "en": "Smt. Roop Rani & Shri Radha Krishan",
@@ -87,8 +87,8 @@ window.SAATH = {
     },
     "wedding": "2027-02-27T19:00:00+05:30",
     "city": {
-      "en": "Kanpur",
-      "hi": "कानपुर"
+      "en": "Etawah",
+      "hi": "इटावा"
     },
     "journey": {
       "from": {
@@ -344,8 +344,8 @@ window.SAATH = {
       // ],
       "kids": [
         {
-          "en": "Manav and Gauransh",
-          "hi": "मानव एवं गौरांश"
+          "en": "Manav, Gauransh, Ayansh & Vaishnavi",
+          "hi": "मानव, गौरांश, अयांश एवं वैष्णवी"
         }
       ]
     },
