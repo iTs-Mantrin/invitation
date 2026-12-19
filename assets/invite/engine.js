@@ -61,7 +61,7 @@
       venueT: "Location", maps: "Open in Google Maps", mapTitle: (v) => `Map of ${v}`, showMap: "Show the map", directions: "Directions",
       travelT: "Getting there", stayT: "Where to stay",
       dressT: "Dress code", dressLede: "A colour for each function, if you'd like a hint.",
-      familyT: "Our families", blessT: "With the blessings of", darshan: "Eager to see you", swagat: "Waiting to welcome you", kids: "Don't you dare miss it",
+      familyT: "Our families", blessT: "With the blessings of", darshan: "Eager to see you", swagat: "Waiting to welcome you", kids: "Bal Monuhaar",
       kidsLine: (k) => `${k} say: Nanhe-nanhe panv hamare kaise aaye bulane ko, mama ji ki shaadi mein bhool na jana aane ko!`,
       songT: "Our song", songPlay: "Play our song", songFrom: (s) => `Plays on ${s}`,
       voiceT: "A word from our parents", voicePlay: "Listen",
@@ -1471,7 +1471,7 @@
     { id: "travel", when: () => full() && (has(data.travel) || has(data.stay)), html: secTravel },
     { id: "dress", when: () => full() && events().some((e) => has(e.dress) || has(e.palette)), html: secDress },
     { id: "family", when: () => full() && (["blessings", "darshanabhilashi", "swagatotsuk", "kids"].some((k) => famList(k).length) || !!own("kidsLine")), html: secFamily },
-    { id: "song", when: () => !!data.song?.url, html: secSong },
+    { id: "song", when: () => (data.songs || []).some((s) => s?.url) || !!data.song?.url, html: secSong },
     { id: "voice", when: () => !!data.voice, html: secVoice },
     { id: "rsvp", when: () => full() && data.rsvp !== false && events().length > 0 && !afterWedding(), html: secRsvp },
     { id: "contacts", when: () => full() && (data.contacts || []).some((c) => c.phone), html: secContacts },
@@ -1816,27 +1816,30 @@
   // the song and the singer, and a play button that loads Spotify's or YouTube's own player.
   function secSong() {
     const u = t();
-    const s = data.song;
-    const from = /spotify\.com/.test(s.url) ? "Spotify" : /youtu/.test(s.url) ? "YouTube" : "";
-    const cover = s.cover || (data.photos?.[0] && media(data.photos[0].src)) || "";
-    const title = pick(s.title) || u.songT;
-    return sec("song", u.songT, `
-      <div class="song-card reveal" id="songBox">
-        <div class="sc-cover" id="songCover"${s.cover ? "" : ` data-clarity-mask="true"`}>${cover ? `<img src="${esc(cover)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : `<span class="sc-disc" aria-hidden="true"></span>`}</div>
+    const listed = Array.isArray(data.songs) ? data.songs.filter((x) => x && typeof x.url === "string" && x.url.trim()) : [];
+    const songs = listed.length ? listed : [data.song];
+    return sec("song", u.songT, songs.map((s, i) => {
+      const from = /spotify\.com/.test(s.url) ? "Spotify" : /youtu/.test(s.url) ? "YouTube" : "";
+      const cover = s.cover || (data.photos?.[0] && media(data.photos[0].src)) || "";
+      const title = pick(s.title) || u.songT;
+      return `
+      <div class="song-card reveal" id="songBox${i}" data-song="${i}">
+        <div class="sc-cover" id="songCover${i}"${s.cover ? "" : ` data-clarity-mask="true"`}>${cover ? `<img src="${esc(cover)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : `<span class="sc-disc" aria-hidden="true"></span>`}</div>
         <div class="sc-row">
           <div class="sc-meta"><p class="sc-title" ${LA()}>${esc(title)}</p>${s.artist ? `<p class="sc-artist">${esc(s.artist)}</p>` : ""}</div>
           <svg class="sc-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3 4.6 13a4.7 4.7 0 0 1 6.6-6.7l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.7Z" fill="currentColor"/></svg>
         </div>
-        <div class="sc-player" id="songPlayer">
+        <div class="sc-player" id="songPlayer${i}">
           <div class="sc-bar" aria-hidden="true"><i></i></div>
           <div class="sc-controls">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6v12M18 6.5v11L9.5 12Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-            <button class="sc-play" type="button" id="songLoad" aria-label="${esc(u.songPlay)}">${PLAY}</button>
+            <button class="sc-play" type="button" data-song-load="${i}" aria-label="${esc(u.songPlay)}">${PLAY}</button>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 6v12M6 6.5v11l8.5-5.5Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
           </div>
         </div>
       </div>
-      ${from ? `<p class="sc-from reveal" ${LA()}>${esc(u.songFrom(from))}</p>` : ""}`);
+      ${from ? `<p class="sc-from reveal" ${LA()}>${esc(u.songFrom(from))}</p>` : ""}`;
+    }).join(""));
   }
 
   function secVoice() {
@@ -1974,7 +1977,13 @@
     const rows = $("#rsvpForm .rows");
     if (rows) new IntersectionObserver(([e]) => $("#controls").classList.toggle("away", e.isIntersecting), { rootMargin: "0px 0px -90px 0px" }).observe(rows);
     $(".map-load")?.addEventListener("click", loadMap);
-    $("#songLoad")?.addEventListener("click", loadSong);
+    $$("[data-song-load]").forEach((b) => b.addEventListener("click", () => loadSong(+b.dataset.songLoad)));
+    $$(".sc-cover img").forEach((img) => img.addEventListener("error", () => {
+      const disc = document.createElement("span");
+      disc.className = "sc-disc";
+      disc.setAttribute("aria-hidden", "true");
+      img.replaceWith(disc);
+    }));
     $("#upiCopy")?.addEventListener("click", (ev) => copyUpi(ev.currentTarget, t()));
     LAY?.decorate?.($("#paper"), api());
     watchReveals();
@@ -2039,8 +2048,9 @@
     $("#mapBox").classList.add("loaded");
     $("#mapBox").innerHTML = `<iframe title="${esc(t().mapTitle(pick(data.venue.name)))}" src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3567.6761431877326!2d79.71676007488401!3d26.594765773682862!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjbCsDM1JzQxLjEiTiA3OcKwNDMnMDkuNiJF!5e0!3m2!1sen!2sin!4v1796502531098!5m2!1sen!2sin" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
   }
-  function loadSong() {
-    const url = data.song.url;
+  function loadSong(i = 0) {
+    const listed = Array.isArray(data.songs) ? data.songs.filter((x) => x && typeof x.url === "string" && x.url.trim()) : [];
+    const url = (listed[i] || data.song).url;
     let src = null;
     const yt = url.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/);
     const sp = url.match(/open\.spotify\.com\/(track|album|playlist)\/(\w+)/);
@@ -2051,8 +2061,9 @@
     if (!a.paused) { fade(a, 0, 400); setSound(false); }
     // Spotify's compact player takes the place of the controls; a video takes the cover's.
     const frame = `<iframe class="song-frame${sp ? " spotify" : ""}" src="${src}" allow="autoplay; encrypted-media; clipboard-write" allowfullscreen title="${esc(t().songT)}"></iframe>`;
-    if (sp) $("#songPlayer").innerHTML = frame;
-    else { $("#songCover").classList.add("video"); $("#songCover").innerHTML = frame; $("#songPlayer").remove(); }
+    const player = $(`#songPlayer${i}`), cover = $(`#songCover${i}`);
+    if (sp) player.innerHTML = frame;
+    else { cover.classList.add("video"); cover.innerHTML = frame; player.remove(); }
   }
 
   // ───────── Arches ─────────

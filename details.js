@@ -29,7 +29,7 @@ window.SAATH = {
   "root": "assets/invite/",
   "data": {
     "theme": "sheesh-mahal",
-    "lang": "en",
+    "lang": "hi",
     "community": "north-hindu",
     "her": {
       "en": "Priyanka",
@@ -355,6 +355,12 @@ window.SAATH = {
     "rsvpPhone": "+919599640737",
     "contacts": [],
     "upi": "",
+    "words": {
+      "songT": {
+        "en": "Bal Monuhaar Song",
+        "hi": "Bal Monuhaar Song"
+      }
+    },
     "song": {
       "url": "https://open.spotify.com/track/08kTa3SL9sV6Iy8KLKtGql",
       "title": {
@@ -363,6 +369,62 @@ window.SAATH = {
       },
       "artist": ""
     },
+    "songs": [
+      {
+        "url": "https://open.spotify.com/track/08kTa3SL9sV6Iy8KLKtGql",
+        "title": {
+          "en": "Kasoor",
+          "hi": "कसूर"
+        },
+        "artist": "",
+        "cover": "assets/invite/couple/bal-manuhaar-song.jpg"
+      },
+      {
+        "url": "",
+        "title": {
+          "en": "",
+          "hi": ""
+        },
+        "artist": "",
+        "cover": ""
+      },
+      {
+        "url": "",
+        "title": {
+          "en": "",
+          "hi": ""
+        },
+        "artist": "",
+        "cover": ""
+      },
+      {
+        "url": "",
+        "title": {
+          "en": "",
+          "hi": ""
+        },
+        "artist": "",
+        "cover": ""
+      },
+      {
+        "url": "",
+        "title": {
+          "en": "",
+          "hi": ""
+        },
+        "artist": "",
+        "cover": ""
+      },
+      {
+        "url": "",
+        "title": {
+          "en": "",
+          "hi": ""
+        },
+        "artist": "",
+        "cover": ""
+      }
+    ],
     "voice": null,
     "signoff": {
       "en": "With love, Rajput families",
